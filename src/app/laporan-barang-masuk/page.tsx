@@ -1,8 +1,12 @@
 "use client";
 
+import React, { useState } from 'react';
 import { SearchableDropdown } from '@/components/ui/SearchableDropdown';
+import { DatePicker } from '@/components/ui/DatePicker';
 
 export default function LaporanBarangMasukPage() {
+  const [startDate, setStartDate] = useState<Date | null>(null);
+  const [endDate, setEndDate] = useState<Date | null>(null);
 
   const batchOptions = [
     { label: "Semua Batch", value: "all" },
@@ -25,27 +29,42 @@ export default function LaporanBarangMasukPage() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-      <section className="header-section" style={{ background: 'white', padding: '2.5rem', borderRadius: '24px', border: '1px solid var(--border)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-          <div>
-            <h1 style={{ fontSize: '2.25rem', fontWeight: 900, color: 'var(--text-main)', marginBottom: '0.5rem' }}>Laporan Barang Masuk</h1>
-            <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem' }}>Rekapitulasi penerimaan bahan kimia masuk ke laboratorium.</p>
-          </div>
-          <div style={{ display: 'flex', gap: '1rem' }}>
-            <button className="btn-secondary" style={{ borderRadius: '12px', padding: '0.75rem 1.5rem' }}>Eksport PDF</button>
-            <button className="btn-primary" style={{ borderRadius: '12px', padding: '0.75rem 1.5rem' }}>Cetak Laporan</button>
-          </div>
+      <div style={{ 
+        background: 'white', 
+        padding: '2rem', 
+        borderRadius: '24px', 
+        border: '1px solid var(--border)',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: '1.5rem'
+      }}>
+        <div style={{ flex: '1 1 300px' }}>
+          <h1 style={{ fontSize: '2rem', fontWeight: 900, color: 'var(--text-main)', marginBottom: '0.5rem', lineHeight: 1.2 }}>Laporan Barang Masuk</h1>
+          <p style={{ color: 'var(--text-muted)', fontSize: '1rem', margin: 0 }}>Rekapitulasi penerimaan bahan kimia masuk ke laboratorium.</p>
         </div>
-
-      </section>
+        <div style={{ display: 'flex', gap: '1rem', flex: '0 0 auto', flexWrap: 'wrap' }}>
+          <button className="btn-secondary" style={{ borderRadius: '12px', padding: '0.75rem 1.5rem', fontWeight: 600 }}>Eksport PDF</button>
+          <button className="btn-primary" style={{ borderRadius: '12px', padding: '0.75rem 1.5rem', fontWeight: 600 }}>Cetak Laporan</button>
+        </div>
+      </div>
 
       <div className="card" style={{ padding: '0' }}>
         <div style={{ padding: '2rem', display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center', borderBottom: '1px solid var(--border)' }}>
-          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
             <label style={{ fontSize: '0.9rem', fontWeight: 600 }}>Periode:</label>
-            <input type="date" style={{ borderRadius: '10px', padding: '0.6rem 1rem', border: '1px solid var(--border)' }} />
-            <span>s/d</span>
-            <input type="date" style={{ borderRadius: '10px', padding: '0.6rem 1rem', border: '1px solid var(--border)' }} />
+            <DatePicker 
+              value={startDate} 
+              onChange={setStartDate} 
+              placeholder="Dari" 
+            />
+            <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>s/d</span>
+            <DatePicker 
+              value={endDate} 
+              onChange={setEndDate} 
+              placeholder="Sampai" 
+            />
           </div>
           <SearchableDropdown 
             options={batchOptions} 

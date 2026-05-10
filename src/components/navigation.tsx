@@ -37,26 +37,20 @@ export const NAVIGATION_CONFIG: NavGroup[] = [
       {
         href: "/master-bahan",
         label: "Master Bahan",
-        title: "Master Bahan",
-        icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
+        title: "Master Bahan Kimia",
+        icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      },
+      {
+        href: "/master-kategori",
+        label: "Master Kategori",
+        title: "Master Kategori Bahan",
+        icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>
       },
       {
         href: "/master-satuan",
         label: "Master Satuan",
         title: "Master Satuan",
-        icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M7 2h10"/><path d="M5 22h14"/><path d="M12 2v20"/><path d="M9 7h6"/><path d="M9 12h6"/><path d="M9 17h6"/></svg>
-      },
-      {
-        href: "/master-batch",
-        label: "Master Batch",
-        title: "Master Batch",
-        icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
-      },
-      {
-        href: "/stok-minimum",
-        label: "Master Stok Minimum",
-        title: "Master Stok Minimum",
-        icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="m4.93 4.93 14.14 14.14"/><path d="M12 3a9 9 0 1 0 9 9"/></svg>
+        icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M7 12h10"/><path d="M5 21V3"/><path d="M19 21V3"/></svg>
       },
       {
         href: "/master-petugas",
@@ -67,19 +61,31 @@ export const NAVIGATION_CONFIG: NavGroup[] = [
     ]
   },
   {
-    id: 'stock-main',
+    id: 'alert-config',
     items: [
       {
-        href: "/inventaris",
-        label: "Stok Inventaris",
-        title: "Stok Inventaris",
-        icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
-      }
+        href: "/master-kadaluarsa",
+        label: "Alert Kadaluarsa",
+        title: "Konfigurasi Alert Kadaluarsa",
+        icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      },
+      {
+        href: "/stok-minimum",
+        label: "Alert Stok Minimum",
+        title: "Konfigurasi Alert Stok Minimum",
+        icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="m4.93 4.93 14.14 14.14"/><path d="M12 3a9 9 0 1 0 9 9"/></svg>
+      },
     ]
   },
   {
     id: 'mutasi',
     items: [
+      {
+        href: "/registrasi-batch",
+        label: "Registrasi Batch",
+        title: "Registrasi Batch & Lot",
+        icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3"/><path d="m21 12-9-4-9 4V8"/><path d="m21 12-9 4-9-4"/><path d="m21 16-9 4-9-4v-4"/></svg>
+      },
       {
         href: "/barang-masuk",
         label: "Barang Masuk",
@@ -121,10 +127,28 @@ export const NAVIGATION_CONFIG: NavGroup[] = [
     id: 'analisis',
     items: [
       {
+        href: "/cek-kadaluarsa",
+        label: "Cek Kadaluarsa",
+        title: "Cek Kadaluarsa",
+        icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      },
+      {
         href: "/analisis/rata-rata-bergerak",
-        label: "Rata-Rata Bergerak",
-        title: "Analisis Rata-Rata Bergerak",
-        icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18"/><path d="M7 12l5 5 8-8"/></svg>
+        label: "Rata-rata Bergerak",
+        title: "Analisis Rata-rata Bergerak",
+        icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m19 20-4-4-3 3-4-4-3 3"/><path d="M12 3v18"/><path d="M3 12h18"/></svg>
+      },
+      {
+        href: "/analisis/detail-batch",
+        label: "Analisis Batch",
+        title: "Analisis Detail Per Batch",
+        icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      },
+      {
+        href: "/analisis/top-pemakaian",
+        label: "Top Pemakaian",
+        title: "Analisis Top Pemakaian",
+        icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20"/><path d="m17 7-5-5-5 5"/><path d="m17 17-5 5-5-5"/></svg>
       }
     ]
   }

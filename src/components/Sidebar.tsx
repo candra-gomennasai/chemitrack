@@ -7,6 +7,7 @@ import { NAVIGATION_CONFIG } from "./navigation";
 const GROUP_LABELS: Record<string, string> = {
   brand: 'Beranda',
   inventory: 'Master Data',
+  'alert-config': 'Konfigurasi Alert',
   'stock-main': 'Inventaris',
   mutasi: 'Mutasi Stok',
   laporan: 'Laporan',
@@ -69,9 +70,18 @@ export default function Sidebar({ isOpen, onToggle, onClose }: SidebarProps) {
                   key={item.href}
                   href={item.href}
                   className={`sidebar-nav-item ${pathname === item.href ? 'active' : ''}`}
-                  onClick={onClose}
+                  onClick={() => {
+                    if (window.matchMedia('(max-width: 680px)').matches) {
+                      onClose();
+                    }
+                  }}
                 >
-                  <span className="sidebar-nav-text">{item.label}</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                    <div className="sidebar-nav-icon" style={{ display: 'flex', opacity: 0.85 }}>
+                      {item.icon}
+                    </div>
+                    <span className="sidebar-nav-text">{item.label}</span>
+                  </div>
                   {pathname === item.href && <span className="sidebar-active-dot" />}
                 </Link>
               ))}
@@ -81,19 +91,24 @@ export default function Sidebar({ isOpen, onToggle, onClose }: SidebarProps) {
 
         {/* Sidebar Footer: Profile Section */}
         <div className="sidebar-footer">
-          <div className="profile-pill">
-            <div className="profile-avatar">CG</div>
-            <div className="profile-details">
-              <span className="profile-name">Candra G.</span>
-              <span className="profile-role">Admin • ChemiTrack</span>
-            </div>
-            <div className="profile-chevron">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                <path d="m6 9 6 6 6-6"/>
+          <Link
+            href="/profil"
+            className={`sidebar-nav-item ${pathname === '/profil' ? 'active' : ''}`}
+            onClick={() => {
+              if (window.matchMedia('(max-width: 680px)').matches) {
+                onClose();
+              }
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" 
+                stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
               </svg>
+              <span className="sidebar-nav-text">Profil</span>
             </div>
-          </div>
+            {pathname === '/profil' && <span className="sidebar-active-dot" />}
+          </Link>
         </div>
       </aside>
 

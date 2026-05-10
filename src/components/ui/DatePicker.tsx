@@ -110,6 +110,8 @@ export function DatePicker({ value, onChange, placeholder, minDate, maxDate }: D
           </div>
         )}
         popperPlacement="bottom-start"
+        popperProps={{ strategy: "fixed" }}
+        popperClassName="datepicker-popper"
       />
     </div>
   );

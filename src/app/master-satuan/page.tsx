@@ -4,15 +4,18 @@ import React, { useState, useEffect } from 'react';
 
 export default function MasterSatuanPage() {
   const [showModal, setShowModal] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<{ id: number; name: string } | null>(null);
 
   useEffect(() => {
-    if (showModal) {
+    if (showModal || deleteTarget) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = 'unset';
     }
     return () => { document.body.style.overflow = 'unset'; };
-  }, [showModal]);
+  }, [showModal, deleteTarget]);
   const [satuanList, setSatuanList] = useState([
     { id: 1, name: "Mililiter", symbol: "ml", category: "Volume" },
     { id: 2, name: "Liter", symbol: "L", category: "Volume" },
@@ -25,26 +28,83 @@ export default function MasterSatuanPage() {
 
   const handleSave = () => {
     if (!newSatuan.name || !newSatuan.symbol) return;
+    if (editingId) {
+      setSatuanList((prev) =>
+        prev.map((item) =>
+          item.id === editingId
+            ? { ...item, name: newSatuan.name, symbol: newSatuan.symbol }
+            : item
+        )
+      );
+      setShowModal(false);
+      setEditingId(null);
+      setNewSatuan({ name: "", symbol: "", category: "Volume" });
+      return;
+    }
     setSatuanList([...satuanList, { ...newSatuan, id: Date.now() }]);
     setShowModal(false);
     setNewSatuan({ name: "", symbol: "", category: "Volume" });
   };
 
+  const handleEdit = (id: number) => {
+    const target = satuanList.find((item) => item.id === id);
+    if (!target) return;
+    setEditingId(id);
+    setNewSatuan({ name: target.name, symbol: target.symbol, category: target.category });
+    setShowModal(true);
+  };
+
+  const handleDelete = (id: number) => {
+    const target = satuanList.find((item) => item.id === id);
+    if (!target) return;
+    setDeleteTarget({ id, name: target.name });
+  };
+
+  const confirmDelete = () => {
+    if (!deleteTarget) return;
+    setSatuanList((prev) => prev.filter((item) => item.id !== deleteTarget.id));
+    setDeleteTarget(null);
+  };
+
+  const filteredSatuanList = satuanList.filter((item) => {
+    const keyword = searchTerm.toLowerCase();
+    return item.name.toLowerCase().includes(keyword) || item.symbol.toLowerCase().includes(keyword);
+  });
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
       <section className="header-section">
         <div className="greeting">
           <h1>Master Satuan Pengukuran</h1>
-          <p>Kelola daftar satuan yang digunakan untuk inventaris dan stok minimum.</p>
+          <p>Kelola satuan pengukuran yang digunakan di data bahan dan stok.</p>
         </div>
-        <button className="btn-primary" onClick={() => setShowModal(true)} style={{ borderRadius: '100px', padding: '0.75rem 2rem' }}>
-          <span style={{ marginRight: '0.5rem' }}>⊕</span> Tambah Satuan Baru
+        <button
+          className="btn-primary"
+          onClick={() => {
+            setEditingId(null);
+            setNewSatuan({ name: "", symbol: "", category: "Volume" });
+            setShowModal(true);
+          }}
+          style={{ borderRadius: '100px', padding: '0.75rem 2rem' }}
+        >
+          <span style={{ marginRight: '0.5rem' }}>+</span> Tambah Satuan
         </button>
       </section>
 
-      <div className="card" style={{ padding: '0' }}>
-        <div style={{ overflowX: 'auto', padding: '1rem' }}>
+      <div className="card master-card-container">
+        <div style={{ padding: '1.25rem', borderBottom: '1px solid var(--border)' }}>
+          <div style={{ position: 'relative', maxWidth: '400px' }}>
+            <span style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', opacity: 0.5 }}>🔍</span>
+            <input
+              type="text"
+              placeholder="Cari satuan..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              style={{ paddingLeft: '2.5rem', borderRadius: '100px', fontSize: '0.9rem', width: '100%' }}
+            />
+          </div>
+        </div>
+        <div className="table-wrapper">
           <table className="data-table">
             <thead>
               <tr>
@@ -54,16 +114,16 @@ export default function MasterSatuanPage() {
               </tr>
             </thead>
             <tbody>
-              {satuanList.map((item) => (
+              {filteredSatuanList.map((item) => (
                 <tr key={item.id} className="table-row-hover">
                   <td style={{ fontWeight: 500 }}>{item.name}</td>
                   <td><span style={{ fontWeight: 600, color: 'var(--text-main)', background: 'var(--bg-page)', border: '1px solid var(--border)', padding: '0.25rem 0.75rem', borderRadius: '100px', fontSize: 'var(--fs-xs)' }}>{item.symbol}</span></td>
                   <td style={{ textAlign: 'right' }}>
                     <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
-                       <button className="table-action-btn" title="Edit">
+                       <button className="table-action-btn" title="Edit" onClick={() => handleEdit(item.id)}>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                       </button>
-                      <button className="table-action-btn delete" title="Hapus">
+                      <button className="table-action-btn delete" title="Hapus" onClick={() => handleDelete(item.id)}>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                       </button>
                     </div>
@@ -77,42 +137,57 @@ export default function MasterSatuanPage() {
 
       {/* Modal Tambah Satuan */}
       {showModal && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000, padding: '1rem' }}>
-          <div className="card" style={{ width: '100%', maxWidth: '500px', padding: '3rem', borderRadius: '32px', boxShadow: '0 20px 50px rgba(0,0,0,0.2)' }}>
+        <div className="modal-overlay">
+          <div className="modal-box" style={{ maxWidth: '680px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-              <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 800 }}>Tambah Satuan Baru</h2>
-              <button onClick={() => setShowModal(false)} style={{ background: 'var(--bg-pill)', border: 'none', width: '36px', height: '36px', borderRadius: '50%', cursor: 'pointer', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>&times;</button>
+              <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 800 }}>{editingId ? 'Ubah Satuan' : 'Tambah Satuan Baru'}</h2>
+              <button onClick={() => setShowModal(false)} style={{ background: 'var(--bg-pill)', border: 'none', width: '32px', height: '32px', borderRadius: '50%', cursor: 'pointer', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>&times;</button>
             </div>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '2rem' }}>Definisikan satuan baru untuk digunakan dalam sistem.</p>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '2rem' }}>Definisikan satuan pengukuran yang digunakan dalam sistem.</p>
 
-            <form style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <label style={{ fontWeight: 600, fontSize: '0.9rem' }}>Nama Satuan (Lengkap)</label>
+            <form style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              <div className="form-field">
+                <label>Nama Satuan (Lengkap)</label>
                 <input 
                   type="text" 
                   placeholder="Contoh: Miligram" 
                   value={newSatuan.name}
                   onChange={(e) => setNewSatuan({...newSatuan, name: e.target.value})}
-                  style={{ borderRadius: '100px', padding: '1rem 1.5rem' }} 
+                  style={{ borderRadius: '100px' }} 
                 />
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <label style={{ fontWeight: 600, fontSize: '0.9rem' }}>Simbol/Singkatan</label>
+              <div className="form-field">
+                <label>Simbol/Singkatan</label>
                 <input 
                   type="text" 
                   placeholder="Contoh: mg" 
                   value={newSatuan.symbol}
                   onChange={(e) => setNewSatuan({...newSatuan, symbol: e.target.value})}
-                  style={{ borderRadius: '100px', padding: '1rem 1.5rem' }} 
+                  style={{ borderRadius: '100px' }} 
                 />
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '1rem', borderTop: '1px solid var(--border)', paddingTop: '2rem' }}>
-                <button type="button" onClick={() => setShowModal(false)} className="btn-secondary" style={{ borderRadius: '100px', padding: '0.8rem 1.5rem' }}>Batal</button>
-                <button type="button" onClick={handleSave} className="btn-primary" style={{ borderRadius: '100px', padding: '0.8rem 2rem' }}>Simpan Satuan</button>
+              <div className="modal-footer">
+                <button type="button" onClick={() => setShowModal(false)} className="btn-secondary">Batal</button>
+                <button type="button" onClick={handleSave} className="btn-primary">{editingId ? 'Simpan Perubahan' : 'Simpan Satuan'}</button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {deleteTarget && (
+        <div className="modal-overlay">
+          <div className="modal-box" style={{ maxWidth: '460px', padding: '2rem' }}>
+            <h2 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800 }}>Hapus satuan?</h2>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', margin: '0.75rem 0 1.5rem 0' }}>
+              Data <strong>{deleteTarget.name}</strong> akan dihapus dari daftar.
+            </p>
+            <div className="modal-footer" style={{ marginTop: 0, paddingTop: 0, borderTop: 'none' }}>
+              <button type="button" onClick={() => setDeleteTarget(null)} className="btn-secondary">Batal</button>
+              <button type="button" onClick={confirmDelete} className="btn-primary" style={{ background: '#ef4444' }}>Hapus</button>
+            </div>
           </div>
         </div>
       )}

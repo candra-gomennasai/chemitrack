@@ -6,6 +6,7 @@ export default function BarangKeluarPage() {
   const [showModal, setShowModal] = useState(false);
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
   const [selectedBatch, setSelectedBatch] = useState("Pilih Batch...");
+  const [selectedUnit, setSelectedUnit] = useState("Pilih Unit...");
   const [selectedPetugas, setSelectedPetugas] = useState("Pilih Petugas...");
 
   useEffect(() => {
@@ -19,9 +20,30 @@ export default function BarangKeluarPage() {
 
 
   const batchData = {
-    "ASA-001-B01": { name: "Asam Klorida (HCl)", unit: "ml" },
-    "ETA-001-B01": { name: "Etanol Absolut", unit: "ml" },
-    "NAT-001-B01": { name: "Natrium Hidroksida (NaOH)", unit: "g" },
+    "ASA-001-B01": { 
+      name: "Asam Klorida (HCl)", 
+      unit: "ml", 
+      units: [
+        { id: "ASA-001-B01-01", stock: "500 ml", original: "500 ml" },
+        { id: "ASA-001-B01-02", stock: "150 ml", original: "500 ml" }
+      ] 
+    },
+    "ETA-001-B01": { 
+      name: "Etanol Absolut", 
+      unit: "ml", 
+      units: [
+        { id: "ETA-001-B01-01", stock: "500 ml", original: "500 ml" }
+      ] 
+    },
+    "NAT-001-B01": { 
+      name: "Natrium Hidroksida (NaOH)", 
+      unit: "g", 
+      units: [
+        { id: "NAT-001-B01-01", stock: "1 kg", original: "1 kg" },
+        { id: "NAT-001-B01-02", stock: "1 kg", original: "1 kg" },
+        { id: "NAT-001-B01-03", stock: "400 g", original: "1 kg" }
+      ] 
+    },
   };
 
   const batchOptions = Object.keys(batchData);
@@ -39,7 +61,7 @@ export default function BarangKeluarPage() {
     id: string;
     selected: string;
     setSelected: (val: string) => void;
-    options: string[];
+    options: any[];
     label: string;
     placeholder: string;
   }
@@ -64,9 +86,26 @@ export default function BarangKeluarPage() {
         </div>
         {isOpen && (
           <div style={{ position: 'absolute', top: '100%', left: 0, right: 0, background: 'white', borderRadius: '12px', marginTop: '0.4rem', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', border: '1px solid var(--border)', zIndex: 100, maxHeight: '200px', overflowY: 'auto', padding: '0.4rem' }}>
-            {options.map((opt) => (
-              <div key={opt} onClick={() => { setSelected(opt); setOpenDropdownId(null); }} style={{ padding: '0.75rem 1rem', borderRadius: '8px', cursor: 'pointer', transition: '0.2s', fontSize: '0.9rem', fontWeight: 500 }} onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(239, 68, 68, 0.05)'} onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}>{opt}</div>
-            ))}
+            {options.map((opt) => {
+              const val = typeof opt === 'string' ? opt : opt.id;
+              const labelText = typeof opt === 'string' ? opt : `${opt.id} (Sisa: ${opt.stock})`;
+              return (
+                <div 
+                  key={val} 
+                  onClick={() => { setSelected(val); setOpenDropdownId(null); }} 
+                  style={{ padding: '0.75rem 1rem', borderRadius: '8px', cursor: 'pointer', transition: '0.2s', fontSize: '0.9rem', fontWeight: 500, display: 'flex', justifyContent: 'space-between' }} 
+                  onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(239, 68, 68, 0.05)'} 
+                  onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
+                >
+                  <span>{val}</span>
+                  {typeof opt !== 'string' && (
+                    <span style={{ color: opt.stock === opt.original ? '#22c55e' : 'var(--text-muted)', fontSize: '0.8rem', fontWeight: opt.stock === opt.original ? 600 : 500 }}>
+                      {opt.stock === opt.original ? 'Segel' : 'Sisa'}: {opt.stock}
+                    </span>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
       </div>
@@ -130,21 +169,30 @@ export default function BarangKeluarPage() {
 
       {showModal && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000, padding: '1rem' }} onClick={() => setOpenDropdownId(null)}>
-          <div className="card" style={{ width: '100%', maxWidth: '500px', padding: '2.5rem', borderRadius: '24px', boxShadow: '0 20px 50px rgba(0,0,0,0.15)' }} onClick={e => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-              <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 800 }}>Catat Pengeluaran</h2>
-              <button onClick={() => { setShowModal(false); setSelectedBatch("Pilih Batch..."); }} style={{ color: 'var(--text-muted)', fontSize: '1.5rem', cursor: 'pointer' }}>&times;</button>
-            </div>
+          <div className="card" style={{ width: '100%', maxWidth: '550px', padding: 0, borderRadius: '24px', boxShadow: '0 20px 50px rgba(0,0,0,0.15)', maxHeight: '90vh', display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }} onClick={e => e.stopPropagation()}>
+            <div style={{ padding: '1.75rem 1.25rem', overflowY: 'auto', flex: 1 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+                <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 800 }}>Catat Pengeluaran</h2>
+                <button onClick={() => { setShowModal(false); setSelectedBatch("Pilih Batch..."); setSelectedUnit("Pilih Unit..."); }} style={{ color: 'var(--text-muted)', fontSize: '1.5rem', cursor: 'pointer' }}>&times;</button>
+              </div>
 
-            <div className="modal-content-wrapper" style={{ maxHeight: '70vh', overflowY: 'auto', paddingRight: '5px' }}>
-              <form style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+            <form style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                 <CustomDropdown 
                   id="batch"
                   selected={selectedBatch}
-                  setSelected={setSelectedBatch}
+                  setSelected={(val) => { setSelectedBatch(val); setSelectedUnit("Pilih Unit..."); }}
                   options={batchOptions}
                   label="Pilih ID Batch (Stok Tersedia)"
                   placeholder="Pilih Batch..."
+                />
+
+                <CustomDropdown 
+                  id="unit"
+                  selected={selectedUnit}
+                  setSelected={setSelectedUnit}
+                  options={currentBatchInfo.units || []}
+                  label="Pilih Unit Spesifik"
+                  placeholder="Pilih Unit..."
                 />
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>

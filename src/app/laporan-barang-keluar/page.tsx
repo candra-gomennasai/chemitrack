@@ -1,8 +1,12 @@
 "use client";
 
+import React, { useState } from 'react';
 import { SearchableDropdown } from '@/components/ui/SearchableDropdown';
+import { DatePicker } from '@/components/ui/DatePicker';
 
 export default function LaporanBarangKeluarPage() {
+  const [startDate, setStartDate] = useState<Date | null>(null);
+  const [endDate, setEndDate] = useState<Date | null>(null);
 
   const batchOptions = [
     { label: "Semua Batch", value: "all" },
@@ -35,11 +39,19 @@ export default function LaporanBarangKeluarPage() {
 
       <div className="card" style={{ padding: '0' }}>
         <div style={{ padding: '2rem', display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center', borderBottom: '1px solid var(--border)' }}>
-          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
             <label style={{ fontSize: '0.9rem', fontWeight: 600 }}>Periode:</label>
-            <input type="date" style={{ borderRadius: '10px', padding: '0.6rem 1rem', border: '1px solid var(--border)' }} />
-            <span>s/d</span>
-            <input type="date" style={{ borderRadius: '10px', padding: '0.6rem 1rem', border: '1px solid var(--border)' }} />
+            <DatePicker 
+              value={startDate} 
+              onChange={setStartDate} 
+              placeholder="Dari" 
+            />
+            <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>s/d</span>
+            <DatePicker 
+              value={endDate} 
+              onChange={setEndDate} 
+              placeholder="Sampai" 
+            />
           </div>
           <SearchableDropdown 
             options={batchOptions} 

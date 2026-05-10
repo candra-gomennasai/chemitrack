@@ -19,12 +19,12 @@ export default function StokMinimumPage() {
   
 
   const lowStockItems = [
-    { code: "CHEM001", name: "Asam Klorida (HCl)", min: 1000, unit: "ml" },
-    { code: "CHEM003", name: "Etanol Absolut", min: 1000, unit: "ml" },
-    { code: "CHEM005", name: "Reagen XYZ", min: 5, unit: "kit" },
-    { code: "CHEM007", name: "Metanol HPLC Grade", min: 1000, unit: "L" },
-    { code: "CHEM009", name: "Kalium Permanganat (KMnO4)", min: 500, unit: "g" },
-    { code: "CHEM011", name: "Air Deionisasi", min: 1000, unit: "L" },
+    { code: "ASA-001-B01", name: "Asam Klorida (HCl)", min: 1000, unit: "ml" },
+    { code: "ETA-001-B01", name: "Etanol Absolut", min: 1000, unit: "ml" },
+    { code: "RAG-001-B01", name: "Reagen XYZ", min: 5, unit: "kit" },
+    { code: "MET-001-B01", name: "Metanol HPLC Grade", min: 1000, unit: "L" },
+    { code: "KAL-001-B01", name: "Kalium Permanganat (KMnO4)", min: 500, unit: "g" },
+    { code: "AIR-001-B01", name: "Air Deionisasi", min: 1000, unit: "L" },
   ];
 
   const bahanOptions = [
@@ -59,7 +59,7 @@ export default function StokMinimumPage() {
           <table className="data-table">
             <thead>
               <tr>
-                <th>Kode Bahan</th>
+                <th>ID Batch</th>
                 <th>Nama Bahan</th>
                 <th style={{ textAlign: 'right' }}>Stok Minimum</th>
                 <th>Satuan Dasar</th>
@@ -69,7 +69,7 @@ export default function StokMinimumPage() {
             <tbody>
               {lowStockItems.map((item, i) => (
                 <tr key={i} className="table-row-hover">
-                  <td>{item.code}</td>
+                  <td style={{ fontWeight: 600 }}>{item.code}</td>
                   <td style={{ fontWeight: 600 }}>{item.name}</td>
                   <td style={{ textAlign: 'right', fontWeight: 600 }}>{item.min}</td>
                   <td>{item.unit}</td>
